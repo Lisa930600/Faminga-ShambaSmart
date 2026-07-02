@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+  --radius: 0.5rem;
+  --color-background: oklch(0.135 0.018 165);
+  --color-foreground: oklch(0.965 0.012 95);
+  --color-card: oklch(0.19 0.02 165);
+  --color-card-foreground: oklch(0.965 0.012 95);
+  --color-popover: oklch(0.19 0.02 165);
+  --color-popover-foreground: oklch(0.965 0.012 95);
+  --color-primary: oklch(0.72 0.16 155);
+  --color-primary-foreground: oklch(0.12 0.02 165);
+  --color-secondary: oklch(0.26 0.035 195);
+  --color-secondary-foreground: oklch(0.965 0.012 95);
+  --color-muted: oklch(0.24 0.02 165);
+  --color-muted-foreground: oklch(0.73 0.025 120);
+  --color-accent: oklch(0.65 0.13 82);
+  --color-accent-foreground: oklch(0.13 0.02 165);
+  --color-destructive: oklch(0.58 0.22 28);
+  --color-destructive-foreground: oklch(0.985 0.01 95);
+  --color-border: oklch(0.32 0.025 165);
+  --color-input: oklch(0.3 0.025 165);
+  --color-ring: oklch(0.72 0.16 155);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: 0;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+}
+
+.leaflet-container {
+  background: hsl(164 22% 10%);
+  color: hsl(45 25% 92%);
+}
+
+.landing-page {
+  --landing-bg: oklch(0.985 0.018 145);
+  --landing-fg: oklch(0.19 0.035 165);
+  --landing-card: oklch(0.998 0.006 145);
+  --landing-primary: oklch(0.43 0.145 150);
+  --landing-primary-fg: oklch(0.985 0.018 145);
+  --landing-secondary: oklch(0.94 0.04 145);
+  --landing-muted: oklch(0.95 0.02 145);
+  --landing-muted-fg: oklch(0.48 0.035 165);
+  --landing-accent: oklch(0.91 0.095 120);
+  --landing-accent-fg: oklch(0.2 0.04 165);
+  --landing-border: oklch(0.88 0.026 145);
+  --landing-danger: oklch(0.58 0.22 28);
+  --landing-shadow-subtle: 0 10px 32px color-mix(in oklch, var(--landing-primary) 9%, transparent);
+  --landing-shadow: 0 26px 70px color-mix(in oklch, var(--landing-primary) 18%, transparent);
+  --map-green: oklch(0.53 0.16 150);
+  --map-lime: oklch(0.77 0.16 120);
+  --map-yellow: oklch(0.87 0.16 90);
+  --map-red: oklch(0.63 0.22 35);
+  --polygon-stroke: oklch(0.985 0.006 145);
+  background: var(--landing-bg);
+  color: var(--landing-fg);
+  color-scheme: light;
+}
+
+.landing-page *,
+.landing-page ::before,
+.landing-page ::after {
+  border-color: var(--landing-border);
+}
+
+.landing-page .bg-background {
+  background-color: var(--landing-bg) !important;
+}
+
+.landing-page .bg-card,
+.landing-page .bg-card\/95,
+.landing-page .bg-card\/80 {
+  background-color: var(--landing-card) !important;
+}
+
+.landing-page .bg-primary {
+  background-color: var(--landing-primary) !important;
+}
+
+.landing-page .bg-secondary {
+  background-color: var(--landing-secondary) !important;
+}
+
+.landing-page .bg-accent {
+  background-color: var(--landing-accent) !important;
+}
+
+.landing-page .text-foreground,
+.landing-page .text-card-foreground,
+.landing-page .text-secondary-foreground {
+  color: var(--landing-fg) !important;
+}
+
+.landing-page .text-foreground\/80 {
+  color: color-mix(in oklch, var(--landing-fg) 76%, transparent) !important;
+}
+
+.landing-page .text-muted-foreground {
+  color: var(--landing-muted-fg) !important;
+}
+
+.landing-page .text-primary {
+  color: var(--landing-primary) !important;
+}
+
+.landing-page .text-primary-foreground,
+.landing-page .text-primary-foreground\/80,
+.landing-page .text-primary-foreground\/85 {
+  color: var(--landing-primary-fg) !important;
+}
+
+.landing-page .text-accent-foreground {
+  color: var(--landing-accent-fg) !important;
+}
+
+.landing-page .text-destructive {
+  color: var(--landing-danger) !important;
+}
+
+.landing-page .border-primary {
+  border-color: var(--landing-primary) !important;
+}
+
+.landing-page .border-primary-foreground\/20,
+.landing-page .border-primary-foreground\/30,
+.landing-page .border-primary-foreground\/50 {
+  border-color: color-mix(in oklch, var(--landing-primary-fg) 45%, transparent) !important;
+}
+
+.landing-nav-link {
+  color: color-mix(in oklch, var(--landing-fg) 72%, transparent);
+}
+
+.landing-nav-link:hover {
+  color: var(--landing-primary);
+}
+
+.landing-hero {
+  background: var(--landing-bg);
+}
+
+.landing-hero-scrim {
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.94) 36%, rgb(255 255 255 / 0.58) 55%, rgb(255 255 255 / 0.18) 78%, rgb(255 255 255 / 0.04) 100%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0.04) 48%, rgb(255 255 255 / 0.26) 100%);
+}
+
+@media (max-width: 767px) {
+  .landing-hero-scrim {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.88) 62%, rgb(255 255 255 / 0.46) 100%),
+      linear-gradient(90deg, rgb(255 255 255 / 0.92) 0%, rgb(255 255 255 / 0.5) 100%);
+  }
+}
+
+.cta-field {
+  background: var(--landing-primary);
+}
+
+.cta-field-overlay {
+  background:
+    linear-gradient(90deg, rgb(0 82 36 / 0.94) 0%, rgb(0 102 48 / 0.78) 48%, rgb(0 102 48 / 0.58) 100%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.04) 0%, rgb(0 0 0 / 0.16) 100%);
+}
