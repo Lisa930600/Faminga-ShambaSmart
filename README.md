@@ -1,4 +1,4 @@
-HEAD
+
 # Faminga ShambaSmart
 
 ## Tagline
@@ -10,11 +10,11 @@ Faminga ShambaSmart is a geospatial decision-support web application designed to
 
 ## Current Status
 
-✅ Product Requirements Document Completed
+Product Requirements Document Completed
 
-⏳ UI Design In Progress
+UI Design In Progress
 
-⏳ Development Starting Soon
+Development Starting Soon
 
 ## Technology
 
@@ -24,8 +24,7 @@ Faminga ShambaSmart is a geospatial decision-support web application designed to
 - Supabase
 - PostgreSQL/PostGIS
 - Copernicus Data Space API
-- OpenAI/Gemini
 - Leaflet
 # Faminga-ShambaSmart
 Geospatial Decision Support Web Application for Precision Agriculture.
-b1da41c660e665b123936f3d7c51bbade3f3680f
+
