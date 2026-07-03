@@ -74,7 +74,7 @@ const trustItems = [
   { icon: Lock, text: "Salama na Imehakikiwa" },
   { icon: ShieldCheck, text: "Data yako, inakuhusu wewe" },
   { icon: Cloud, text: "Inapatikana popote, wakati wowote" },
-  { icon: Headphones, text: "Msaada kwa wakulima wa Kenya" },
+  { icon: Headphones, text: "Msaada kwa wakulima wa Rwanda na Afrika Mashariki" },
 ];
 
 const processSteps = [
@@ -103,27 +103,27 @@ const processSteps = [
 const benefits = [
   {
     icon: Bell,
-    title: "Tambua matatizo mapema",
-    metric: "20%+",
-    text: "Gundua magonjwa, ukame na matatizo mengine kabla hayajaharibu mavuno.",
+    title: "Punguza upotevu baada ya mavuno",
+    metric: "20%",
+    text: "Lenga kupunguza hasara kwa taarifa za soko, afya ya mazao, na hatua za mapema.",
   },
   {
     icon: Droplets,
     title: "Punguza matumizi ya maji",
-    metric: "30%",
+    metric: "75%",
     text: "Umwagiliaji maji kwa busara kulingana na data halisi ya unyevu.",
   },
   {
     icon: Leaf,
-    title: "Boresha matumizi ya mbolea",
-    metric: "25%",
-    text: "Tumia mbolea mahali panapohitajika kwa mavuno bora.",
+    title: "Ongeza mavuno yaliyothibitishwa",
+    metric: "15%",
+    text: "Tumia NDVI, vihisi, na ushauri wa agronomia kulinda ongezeko la mavuno.",
   },
   {
     icon: BarChart3,
-    title: "Fanya maamuzi sahihi kwa data",
-    metric: "2x",
-    text: "Ongeza mavuno na faida kupitia maamuzi yanayotegemea data.",
+    title: "Fikia matumizi hai",
+    metric: "10k",
+    text: "Jukwaa limeundwa kusaidia agizo la 2026 la kufikia watumiaji hai 10,000.",
   },
 ];
 
@@ -162,7 +162,7 @@ const pricingPlans = [
   {
     name: "Bure",
     subtitle: "Kwa wakulima wadogo wanaoanza",
-    price: "KSh 0",
+    price: "RWF 0",
     period: "/mwezi",
     features: ["Hadi mashamba 2", "Ramani za NDVI (historia)", "Taarifa ya hali ya hewa", "Mapendekezo ya AI (mizinga)"],
     button: "Anza Bure",
@@ -170,7 +170,7 @@ const pricingPlans = [
   {
     name: "Premium",
     subtitle: "Kwa wakulima wanaohitaji zaidi",
-    price: "KSh 1,500",
+    price: "RWF 15,000",
     period: "/mwezi",
     features: [
       "Mashamba yoyote ya kilimo",
@@ -240,7 +240,7 @@ function Header() {
         </nav>
         <div className="hidden items-center gap-3 md:flex">
           <button className="inline-flex h-10 items-center gap-2 rounded-md border bg-background px-3 text-sm font-medium" type="button">
-            <span aria-hidden="true">🇰🇪</span> Kenya <ChevronDown className="h-4 w-4" />
+            <span aria-hidden="true" className="text-xs font-semibold uppercase">RW</span> Rwanda <ChevronDown className="h-4 w-4" />
           </button>
           <Button variant="outline" size="sm" asChild>
             <Link href="/login" className="no-underline">Ingia</Link>
@@ -262,7 +262,7 @@ function Header() {
               ))}
             </nav>
             <div className="mt-4 grid gap-2">
-              <Button variant="outline" size="sm">🇰🇪 Kenya</Button>
+              <Button variant="outline" size="sm">RW Rwanda</Button>
               <Button variant="outline" size="sm" asChild>
                 <Link href="/login" className="no-underline">Ingia</Link>
               </Button>
@@ -340,7 +340,7 @@ function Hero() {
           </div>
           <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
             <ShieldCheck className="h-4 w-4 text-primary" />
-            Imetengenezwa Kenya, kwa wakulima wa Kenya. 🇰🇪
+            Imetengenezwa Kigali, kwa wakulima wa Rwanda na Afrika Mashariki.
           </p>
         </div>
         <div className="hidden min-h-[420px] lg:block" aria-hidden="true" />
@@ -585,7 +585,7 @@ function BenefitsSection() {
   return (
     <section id="bei" className="scroll-mt-20 px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <SectionTitle title="Faida kwa Wakulima wa Kenya" />
+        <SectionTitle title="Faida kwa Wakulima wa Rwanda" />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((benefit) => (
             <article key={benefit.title} className="rounded-lg border bg-card p-6 shadow-[var(--landing-shadow-subtle)]">
@@ -742,7 +742,7 @@ function FinalCta() {
         <div className="relative z-10">
           <h2 className="text-3xl font-extrabold tracking-normal">Tayari kuboresha maamuzi ya shamba lako?</h2>
           <p className="mt-4 max-w-2xl text-primary-foreground/85">
-            Jiunge na maelfu ya wakulima wa Kenya wanaotumia ShambaSmart kuboresha uzalishaji na faida zao.
+            Jiunge na mfumo unaotoka kwa majaribio ya wakulima 7,800+ kuelekea watumiaji hai 10,000.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Button variant="secondary" asChild>
@@ -754,7 +754,7 @@ function FinalCta() {
           </div>
         </div>
         <div className="relative z-10 grid content-center gap-4">
-          {["Rahisi kutumia", "Tegemea data halisi", "Imetengenezwa Kenya 🇰🇪"].map((item) => (
+          {["Rahisi kutumia", "Tegemea data halisi", "Imetengenezwa Kigali"].map((item) => (
             <p key={item} className="flex items-center gap-3 font-semibold">
               <CheckCircle2 className="h-5 w-5" />
               {item}
@@ -773,7 +773,7 @@ function Footer() {
         <div>
           <Logo footer />
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/80">
-            Tunakusaidia wakulima wa Kenya kufanya maamuzi bora kwa kutumia data ya satelaiti, vihisi na AI.
+            Tunakusaidia wakulima wa Rwanda na Afrika Mashariki kufanya maamuzi bora kwa kutumia data ya satelaiti, vihisi na AI.
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -793,16 +793,16 @@ function Footer() {
         <div>
           <h3 className="font-bold">Mawasiliano</h3>
           <ul className="mt-4 grid gap-2 text-sm text-primary-foreground/80">
-            <li>Nairobi, Kenya</li>
-            <li>+254 700 775 456</li>
-            <li>info@faminga.co.ke</li>
-            <li>www.faminga.co.ke</li>
+            <li>Kigali, Rwanda</li>
+            <li>Faminga Ltd</li>
+            <li>info@faminga.app</li>
+            <li>www.faminga.app</li>
           </ul>
         </div>
       </div>
       <div className="mx-auto mt-8 flex max-w-7xl flex-col justify-between gap-3 border-t border-primary-foreground/20 pt-5 text-sm text-primary-foreground/80 sm:flex-row">
-        <p>© 2024 Faminga ShambaSmart. Haki zote zimehifadhiwa.</p>
-        <p>Imetengenezwa Kenya, kwa wakulima wa Kenya. 🇰🇪</p>
+        <p>© 2026 Faminga ShambaSmart. Haki zote zimehifadhiwa.</p>
+        <p>Imetengenezwa Kigali, kwa wakulima wa Rwanda na Afrika Mashariki.</p>
       </div>
     </footer>
   );
